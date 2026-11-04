@@ -4,7 +4,7 @@
 **Dataset:** *https://www.kaggle.com/datasets/thedevastator/spanish-housing-dataset-location-size-price-and*
 
 ## 1. Objetivo
-Hemos decidido llevar a cabo, utilizando un dataset de viviendas de la ciudad de Barcelona, un modelo que predecirá si un piso es una "Ganga" (Clase 0), tiene un "Precio Justo" (Clase 1) o está "Sobrevalorado" (Clase 2) dependiendo de las caracteristicas de la casa. Para ello implementaremos el Algoritmo de los k-vecinos-más-cercanos (K-NN) utilizando una estructura de datos dinámica y un algoritmo voraz.
+Hemos decidido llevar a cabo, utilizando un dataset de viviendas de la ciudad de Barcelona, un modelo que predecirá si un piso es una "Ganga" (Clase 0), tiene un "Precio Justo" (Clase 1) o está "Sobrevalorado" (Clase 2) dependiendo de las caracteristicas de la casa. 
 
 ## 2. Procesamiento del Dataset para nuestro objetivo
 Originalmente, el dataset contenia mucha informacion que no nos era de utilidad, y algunos datos que habia que modificar para llevar acabo nuestra labor.
