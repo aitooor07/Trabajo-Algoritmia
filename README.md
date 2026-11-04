@@ -10,7 +10,7 @@ Hemos decidido llevar a cabo, utilizando un dataset de viviendas de la ciudad de
 Originalmente, el dataset contenia mucha informacion que no nos era de utilidad, y algunos datos que habia que modificar para llevar acabo nuestra labor.
 ### 2.1 Asignacion de clases 
 - Primero, hemos calculado el precio por metro cuadrado de cada vivienda (`precio`/`m2_real`)(`=I2/H2`)
-- Segundo, hemos calculado usando la funcion promedio.si la media de precio por metrocuadrdado por cada loc_city (`=PROMEDIO.SI(G:G; G2; N:N`)
+- Segundo, hemos calculado usando la funcion promedio.si la media de precio por metro cuadrdado por cada loc_city (`=PROMEDIO.SI(G:G; G2; N:N`)
 - Por último se ha asignado la clase a cada vivienda dividiendo el precio del metro cuadrado del piso, con el medio del barrio (`=SI(N2/O2 < 0,80; 0; SI(N2/O2 > 1,20; 2; 1))`):
   - **0 (Ganga):** Un precio medio por metro cuadrado un 20% inferior o más a la media.
   - **1 (Precio Justo):** Un precio medio por metro cuadrado entre un 20% superior o inferior a la media.
