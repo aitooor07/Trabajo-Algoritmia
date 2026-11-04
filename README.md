@@ -15,7 +15,7 @@ Originalmente, el dataset contenia mucha informacion que no nos era de utilidad,
   - **2 (Sobrevalorado):** Un precio medio por metro cuadrado un 20% superior o más a la media.
 
 ### 2.2 Variables no utilizadas
-Hemos eliminado las variables que estaban vacías o tenían demasiados registros nulos. `ground_size`, `kitchen`, `unfurnished`, `loc_street`, `construct_date`, `heating`, `lift`, `loc_district` y `orientation`. Además de aquellas que no eran utilies por tener texto sin utilidad, ser un id, o tener informacion que no podiamos tratar o ya incluida en otras columnas: `ad_description`, `ad_last_update`, `obtention_date`, `house_id`, `loc_full`, `energetic_certif`, `floor`, `condition` y `m2_useful`
+Hemos eliminado las variables que estaban vacías o tenían demasiados registros nulos. `ground_size`, `kitchen`, `unfurnished`, `loc_street`, `construct_date`, `heating`, `lift`, `loc_district` y `orientation`. Además de aquellas que no eran utilies por tener texto sin utilidad, ser un id, o tener informacion que no podiamos tratar o ya incluida en otras columnas: `ad_description`, `ad_last_update`, `obtention_date`, `house_id`, `loc_full`, `energetic_certif`, `floor`, `condition`, `loc_zone` y `m2_useful`
 
 ### 2.3 Variables utilizadas
 - **Numericas (normalizar):** `m2_real`, `room_num` y `bath_num`
