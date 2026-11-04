@@ -1,11 +1,12 @@
 # Trabajo-Algoritmia
 **Autores:** Aitor, Oihan y Martin. 
+**Dataset:** *https://www.kaggle.com/datasets/thedevastator/spanish-housing-dataset-location-size-price-and*
 
 ## 1. Objetivo
-Hemos decidido llevar a cabo, utilizando un dataset inmobiliario de la ciudad de Barcelona, un modelo que predecirá si un piso es una "Ganga" (Clase 0), tiene un "Precio Justo" (Clase 1) o está "Sobrevalorado" (Clase 2) dependiendo de las caracteristicas de la casa. Para ello implementaremos el Algoritmo de los k-vecinos-más-cercanos (K-NN) utilizando una estructura de datos dinámica y un algoritmo voraz, aplicándolo a la resolución de un problema de clasificación real
+Hemos decidido llevar a cabo, utilizando un dataset de viviendas de la ciudad de Barcelona, un modelo que predecirá si un piso es una "Ganga" (Clase 0), tiene un "Precio Justo" (Clase 1) o está "Sobrevalorado" (Clase 2) dependiendo de las caracteristicas de la casa. Para ello implementaremos el Algoritmo de los k-vecinos-más-cercanos (K-NN) utilizando una estructura de datos dinámica y un algoritmo voraz.
 
-## 2. Pre-procesamiento y Transformación de Datos
-Originalmente, el dataset contenia mucha informacion que no nos era de utilidad, y algunos datos que habia que modificar para llevar acbo nuestra labor.
+## 2. Procesamiento del Dataset para nuestro objetivo
+Originalmente, el dataset contenia mucha informacion que no nos era de utilidad, y algunos datos que habia que modificar para llevar acabo nuestra labor.
 ### 2.1 Asignacion de clases 
 - Primero, hemos calculado el precio por metro cuadrado de cada vivienda (`precio`/`m2_real`)(`=I2/H2`)
 - Segundo, hemos calculado usando la funcion promedio.si la media de precio por metrocuadrdado por cada loc_city (`=PROMEDIO.SI(G:G; G2; N:N`)
