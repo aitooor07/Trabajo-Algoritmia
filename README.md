@@ -9,7 +9,7 @@ Originalmente, el dataset contenia mucha informacion que no nos era de utilidad,
 ### 2.1 Asignacion de clases 
 - Primero, hemos calculado el precio por metro cuadrado de cada vivienda (precio/m2_real)
 - Segundo, hemos calculado usando la funcion promedio.si la media de precio por metrocuadrdado por cada loc_city.
-- Por último se ha asignado la clase a cada vivienda comprando el precio del metro cuadrado del piso, con el medio del barrio.
+- Por último se ha asignado la clase a cada vivienda dividiendo el precio del metro cuadrado del piso, con el medio del barrio.
   - **0 (Ganga):** Un precio medio por metro cuadrado un 20% inferior o más a la media.
   - **1 (Precio Justo):** Un precio medio por metro cuadrado entre un 20% superior o inferior a la media.
   - **2 (Sobrevalorado):** Un precio medio por metro cuadrado un 20% superior o más a la media.
