@@ -1,5 +1,5 @@
 # Trabajo Algoritmia
-**Autores:** Aitor, Oihan y Martin. 
+**Autores:** Aitor Garmendia, Oihan Hernaz y Martin Ayesa. 
 
 **Dataset:** *https://www.kaggle.com/datasets/thedevastator/spanish-housing-dataset-location-size-price-and*
 
