@@ -220,7 +220,6 @@ int main(){
         printf("Quiere comparar una nueva vivienda?(S/N)");
         scanf("%c",&opcion);
     }
-
+    free(edificio);
     return 0;
-}
 }
