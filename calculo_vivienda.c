@@ -20,6 +20,12 @@ typedef struct {
     int clase;
 }vivienda;
 
+//para almacenar la distancia y la clase
+typedef struct {
+    float distancia;
+    int clase;
+}vecino;
+
 //La vivienda pedida por el usuario, el se encarga de meter los dasto por el teclado (menos clase).
 void crear_nueva_vivienda(vivienda*edificio,int total_viviendas){
     int sig = 0;
@@ -139,23 +145,64 @@ float distacia_euclidea(vivienda vivienda1, vivienda vivienda2){
     return distancia;
 }
 
+int encontrarMax(vecino *cercanos, int k){
+    int maximo;
+
+    maximo = cercanos[0].distancia;
+    for (int l = 1; l < k; l++){
+        if (maximo < cercanos[l].distancia){
+            maximo = cercanos[l].distancia;
+        }
+    }
+    return maximo;
+}
+
 // Compara la vivienda del usuario con todas las demas viviendas segun su distancia euclidea (asignando la clase a la nueva vivienda)
-int adivinar_clase(vivienda *edificio,int total_de_casas){
+int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_probar){
     int pos;
     int actual;
     float min;
+    float error;
+    vecino cercanos[k];
+    int v_ganga = 0;
+    int v_justo = 0;
+    int v_caro = 0;
+    int c_final = -1;
 
-    pos = 0;
-    min = distacia_euclidea(edificio[0],edificio[total_de_casas]);
+    for (actual = 0; actual < k; actual++){
+        cercanos[actual].distancia = distacia_euclidea(edificio[actual],edificio[total_de_casas]);
+        cercanos[actual].clase = edificio[actual].clase;
+    }
 
-    for (actual = 1; actual < total_de_casas; actual++){
-        if (min > distacia_euclidea(edificio[actual],edificio[total_de_casas])){
-            min = distacia_euclidea(edificio[actual],edificio[total_de_casas]);
-            pos = actual;
+    pos = encontrarMax(&cercanos,k);
+
+    for (actual = k; actual < total_de_casas; actual++){
+        if (actual==casa_a_probar){
+            continue;
+        }
+        if (cercanos[pos].distancia > distacia_euclidea(edificio[actual],edificio[total_de_casas])){
+            cercanos[pos].distancia = distacia_euclidea(edificio[actual],edificio[total_de_casas]);
+            cercanos[pos].clase = edificio[actual].clase;
+            pos = encontrarMax(&cercanos,k);
         }
     }
 
-    return edificio[pos].clase;
+    for (actual = 0; actual < k; actual++){
+        if (cercanos[actual].clase == 0){
+            v_ganga++;
+        }
+        else if (cercanos[actual].clase == 1){
+            v_justo++;
+        }
+        else if (cercanos[actual].clase == 2){
+            v_caro++;
+        }
+    }
+
+    c_final = round((v_ganga + 2 * v_justo + 3 * v_caro)/k) - 1;
+    error = (v_ganga + 2 * v_justo + 3 * v_caro)/k - c_final - 1;
+
+    return c_final,error;
 }
 
 int main(){
@@ -164,6 +211,9 @@ int main(){
     int total_viviendas = 0;
     int j = 0;
     int clase_simulada;
+    int k;
+    float error;
+    
     vivienda *edificio = malloc(sizeof(vivienda));
     FILE *dataset = fopen("Casas_barcelona_modificado.csv", "r");
 
@@ -219,9 +269,11 @@ int main(){
 
     opcion = 'S';
     while ((opcion == 's') || (opcion == 'S')){
+        printf("Introduce el valor de la muestra (el valor de K): ");
+        scanf(" %d", &k);
         crear_nueva_vivienda(edificio,total_viviendas);
         normalizar_vivienda_usuario(edificio,total_viviendas,min,max);
-        clase_simulada = adivinar_clase(edificio,total_viviendas);
+        clase_simulada,error = adivinar_clase(edificio,total_viviendas, k, total_viviendas);
 
         if (clase_simulada == 0){
             printf("\nEl algoritmo ha decidido que el nuevo piso es una ganaga\n");
