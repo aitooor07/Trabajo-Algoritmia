@@ -189,7 +189,7 @@ int main(){
         fscanf(dataset, "%c", &vacio);
         fscanf(dataset, "%d", &edificio[total_viviendas].garden);
         fscanf(dataset, "%c", &vacio);
-        while((fscanf(dataset, "%c", &vacio) == 1) && (vacio != ',')){
+        while((fscanf(dataset, "%c", &vacio) == 1) && (vacio != ';')){
             edificio[total_viviendas].loc_city[j] = vacio;
             j++;
         }
