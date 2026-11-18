@@ -24,34 +24,34 @@ typedef struct {
 void crear_nueva_vivienda(vivienda*edificio,int total_viviendas){
     int sig = 0;
     char vacio;
-    printf("");
+    printf("¿Tiene aire acondicionado? (1 = si, 0 = no): ");
     scanf("%d",&edificio[total_viviendas].air_conditioner);
-    printf("");
+    printf("¿Tiene balcon? (1 = Si, 0 = No): ");
     scanf("%d",&edificio[total_viviendas].balcony);
-    printf("");
+    printf("Introduce el numero de baños: ");
     scanf("%f",&edificio[total_viviendas].bath_num);
-    printf("");
+    printf("¿Tiene armarios empotrados? (1 = Si, 0 = No): ");
     scanf("%d",&edificio[total_viviendas].built_in_wardrobe);
-    printf("");
+    printf("¿Tiene chimenea? (1 = Si, 0 = No): ");
     scanf("%d",&edificio[total_viviendas].chimney);
-    printf("");
+    printf("¿Tiene jardin? (1 = Si, 0 = No): ");
     scanf("%d",&edificio[total_viviendas].garden);
     scanf("%c", &vacio);
-    printf("");
+    printf("Introduce el municipio donde se encuentra la vivienda: ");
     while ((scanf("%c", &vacio) == 1) && (vacio != '\n') && sig < 99){
         edificio[total_viviendas].loc_city[sig] = vacio;
         sig++;
     }
     edificio[total_viviendas].loc_city[sig] = '\0';
-    printf("");
+    printf("Introduce los metros cuadrados de la vivienda: ");
     scanf("%f",&edificio[total_viviendas].m2_real);
-    printf("");
+    printf("Introduce el numero de habitaciones: ");
     scanf("%f",&edificio[total_viviendas].room_num);
-    printf("");
+    printf("¿Tiene trastero? (1 = Si, 0 = No): ");
     scanf("%d",&edificio[total_viviendas].storage_room);
-    printf("");
+    printf("¿Tiene piscina? (1 = Si, 0 = No): ");
     scanf("%d",&edificio[total_viviendas].swimming_pool);
-    printf("");
+    printf("¿Tiene terraza? (1 = Si, 0 = No): ");
     scanf("%d",&edificio[total_viviendas].terrace);
     edificio[total_viviendas].clase = 0;
 }
@@ -224,15 +224,15 @@ int main(){
         clase_simulada = adivinar_clase(edificio,total_viviendas);
 
         if (clase_simulada == 0){
-            printf("El algoritmo ha decidido que el nuevo piso es una ganaga");
+            printf("\nEl algoritmo ha decidido que el nuevo piso es una ganaga\n");
         }
         else if( clase_simulada == 1){
-            printf("El algoritmo ha decidido que el nuevo piso esta bien de precio");
+            printf("\nEl algoritmo ha decidido que el nuevo piso esta bien de precio\n");
         }
         else{
-            printf("El algoritmo ha decidido que el nuevo piso es muy caro");
+            printf("\nEl algoritmo ha decidido que el nuevo piso es muy caro\n");
         }
-        printf("Quiere comparar una nueva vivienda?(S/N)");
+        printf("\nQuiere comparar una nueva vivienda?(S/N)");
         scanf(" %c",&opcion);
     }
     free(edificio);
