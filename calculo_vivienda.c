@@ -36,8 +36,9 @@ void crear_nueva_vivienda(vivienda*edificio,int total_viviendas){
     scanf("%d",&edificio[total_viviendas].chimney);
     printf("");
     scanf("%d",&edificio[total_viviendas].garden);
+    scanf("%c", &vacio);
     printf("");
-    while ((scanf("%c", &vacio) == 1) && (vacio != '\n')){
+    while ((scanf("%c", &vacio) == 1) && (vacio != '\n') && sig < 99){
         edificio[total_viviendas].loc_city[sig] = vacio;
         sig++;
     }
@@ -53,47 +54,58 @@ void crear_nueva_vivienda(vivienda*edificio,int total_viviendas){
     printf("");
     scanf("%d",&edificio[total_viviendas].terrace);
     edificio[total_viviendas].clase = 0;
-    scanf(" %c", &opcion);
 }
 
 // Normalizamos las variables no booleanas y numericas para dar el mismo peso a todo.
-void normalizar(vivienda *edificio,int total_viviendas){
-    float min1 = edificio[0].bath_num;
-    float max1 = edificio[0].bath_num;
-    float min2 = edificio[0].m2_real;
-    float max2 = edificio[0].m2_real;
-    float min3 = edificio[0].room_num;
-    float max3 = edificio[0].room_num;
-    for (int a=1;a < total_viviendas - 1;a++){
-        if(min1 > edificio[a].bath_num){
-            min1 = edificio[a].bath_num;
+void normalizar_dataset(vivienda *edificio, int total_viviendas, float min[3], float max[3]){
+    min[0] = max[0] = edificio[0].bath_num;
+    min[1] = max[1] = edificio[0].m2_real;
+    min[2] = max[2] = edificio[0].room_num;
+    for (int a = 1; a < total_viviendas; a++){
+        if(min[0] > edificio[a].bath_num) {
+            min[0] = edificio[a].bath_num;
         }
-        if(max1 < edificio[a].bath_num){
-            max1 = edificio[a].bath_num;
+        if(max[0] < edificio[a].bath_num) {
+            max[0] = edificio[a].bath_num;
         }
-        if(min2 > edificio[a].m2_real){
-            min2 = edificio[a].m2_real;
+
+        if(min[1] > edificio[a].m2_real) {
+            min[1] = edificio[a].m2_real;
         }
-        if(max2 < edificio[a].m2_real){
-            max2 = edificio[a].m2_real;
+        if(max[1] < edificio[a].m2_real) {
+            max[1] = edificio[a].m2_real;
         }
-        if(min3 > edificio[a].room_num){
-            min3 = edificio[a].room_num;
+
+        if(min[2] > edificio[a].room_num) {
+            min[2] = edificio[a].room_num;
         }
-        if(max3 < edificio[a].room_num){
-            max3 = edificio[a].room_num;
+        if(max[2] < edificio[a].room_num) {
+            max[2] = edificio[a].room_num;
         }
     }
-    for (int a=0;a < total_viviendas;a++){
-        if(max1 - min1 != 0){
-            edificio[a].bath_num = (edificio[a].bath_num - min1) / (max1 - min1);
+    
+    for (int a = 0; a < total_viviendas; a++){
+        if(max[0] - min[0] != 0){
+            edificio[a].bath_num = (edificio[a].bath_num - min[0]) / (max[0] - min[0]);
         }
-        if(max2 - min2 != 0){
-            edificio[a].m2_real = (edificio[a].m2_real - min2) / (max2 - min2);
+        if(max[1] - min[1] != 0){
+            edificio[a].m2_real = (edificio[a].m2_real - min[1]) / (max[1] - min[1]);
         }
-        if(max3 - min3 != 0){
-            edificio[a].room_num = (edificio[a].room_num - min3) / (max3 - min3);
+        if(max[2] - min[2] != 0){
+            edificio[a].room_num = (edificio[a].room_num - min[2]) / (max[2] - min[2]);
         }
+    }
+}
+// Normalizamos la vivienda del usuario con los mismo minimo y maximo del dataset.
+void normalizar_vivienda_usuario(vivienda *edificio, int total_viviendas, float min[3], float max[3]){
+    if(max[0] - min[0] != 0){
+        edificio[total_viviendas].bath_num = (edificio[total_viviendas].bath_num - min[0]) / (max[0] - min[0]);
+    }
+    if(max[1] - min[1] != 0){
+        edificio[total_viviendas].m2_real = (edificio[total_viviendas].m2_real - min[1]) / (max[1] - min[1]);
+    }
+    if(max[2] - min[2] != 0){
+        edificio[total_viviendas].room_num = (edificio[total_viviendas].room_num - min[2]) / (max[2] - min[2]);
     }
 }
 
@@ -200,12 +212,15 @@ int main(){
         edificio = realloc(edificio,(total_viviendas+1)*sizeof(vivienda));
     }
     fclose(dataset);
+    
+    float min[3];
+    float max[3];
+    normalizar_dataset(edificio,total_viviendas,min,max);
 
     opcion = 'S';
     while ((opcion == 's') || (opcion == 'S')){
         crear_nueva_vivienda(edificio,total_viviendas);
-        normalizar(edificio,total_viviendas + 1);
-
+        normalizar_vivienda_usuario(edificio,total_viviendas,min,max);
         clase_simulada = adivinar_clase(edificio,total_viviendas);
 
         if (clase_simulada == 0){
@@ -218,7 +233,7 @@ int main(){
             printf("El algoritmo ha decidido que el nuevo piso es muy caro");
         }
         printf("Quiere comparar una nueva vivienda?(S/N)");
-        scanf("%c",&opcion);
+        scanf(" %c",&opcion);
     }
     free(edificio);
     return 0;
