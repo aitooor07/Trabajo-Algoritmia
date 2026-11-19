@@ -146,15 +146,14 @@ float distacia_euclidea(vivienda vivienda1, vivienda vivienda2){
 }
 
 int encontrarMax(vecino *cercanos, int k){
-    int maximo;
+    int pos_max = 0;
 
-    maximo = cercanos[0].distancia;
     for (int l = 1; l < k; l++){
-        if (maximo < cercanos[l].distancia){
-            maximo = cercanos[l].distancia;
+        if (cercanos[pos_max].distancia < cercanos[l].distancia){
+            pos_max = l;
         }
     }
-    return maximo;
+    return pos_max;
 }
 
 // Compara la vivienda del usuario con todas las demas viviendas segun su distancia euclidea (asignando la clase a la nueva vivienda)
