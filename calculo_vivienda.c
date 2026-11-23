@@ -226,7 +226,7 @@ int main(){
     int clase_simulada;
     int k;    
     vivienda *edificio = malloc(sizeof(vivienda));
-    FILE *dataset = fopen("Casas_barcelona_modificado.csv", "r");
+    FILE *dataset = fopen("Casas_barcelona_modificado_sinprecios.csv", "r");
 
     if(dataset == NULL){
         printf("error al abrir el dataset");
@@ -287,7 +287,7 @@ int main(){
         clase_simulada = adivinar_clase(edificio,total_viviendas, k, total_viviendas);
 
         if (clase_simulada == 0){
-            printf("\nEl algoritmo ha decidido que el nuevo piso es una ganaga\n");
+            printf("\nEl algoritmo ha decidido que el nuevo piso es una ganga\n");
         }
         else if( clase_simulada == 1){
             printf("\nEl algoritmo ha decidido que el nuevo piso esta bien de precio\n");
