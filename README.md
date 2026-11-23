@@ -4,7 +4,7 @@
 **Dataset:** *https://www.kaggle.com/datasets/thedevastator/spanish-housing-dataset-location-size-price-and*
 
 ## 1. Objetivo
-Hemos decidido llevar a cabo, utilizando un dataset de viviendas de la ciudad de Barcelona, un sistema de tasación que decidirá si un piso es "Gama economica / Basica" (Clase 0), si es "Gama Estándar" (Clase 1) o "Gama Premium / Alta" (Clase 2) dependiendo de las caracteristicas de la casa. 
+Hemos decidido llevar a cabo, utilizando un dataset de viviendas de la ciudad de Barcelona, un sistema de tasación que decidirá si un piso es "Gama economica / Basica" (Clase 0), si es "Gama Estándar" (Clase 1) o "Gama Premium / Alta" (Clase 2) dependiendo de las características de la vivienda en el municipio en el que está.
 
 ## 2. Procesamiento del Dataset para nuestro objetivo
 Originalmente, el dataset contenia mucha informacion que no nos era de utilidad, y algunos datos que habia que modificar para llevar acabo nuestra labor.
