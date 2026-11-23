@@ -190,6 +190,9 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
 
 
     for (actual = 0; actual < k; actual++){
+        if (cercanos[actual].clase < 0 || cercanos[actual].clase > 2) {
+            return -1;
+        }
         votos[cercanos[actual].clase]++;
     }
 
