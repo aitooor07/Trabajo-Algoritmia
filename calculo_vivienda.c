@@ -287,13 +287,16 @@ int main(){
         clase_simulada = adivinar_clase(edificio,total_viviendas, k, total_viviendas);
 
         if (clase_simulada == 0){
-            printf("\nEl algoritmo ha decidido que el nuevo piso es una ganga\n");
+            printf("\nEl algoritmo clasifica la vivienda en: GAMA ECONÓMICA / BÁSICA\n");
+            printf("(Piso funcional, con características asociadas a precios accesibles en el municipio)\n");
         }
-        else if( clase_simulada == 1){
-            printf("\nEl algoritmo ha decidido que el nuevo piso esta bien de precio\n");
+        else if (clase_simulada == 1){
+            printf("\nEl algoritmo clasifica la vivienda en: GAMA MEDIA\n");
+            printf("(Piso con prestaciones estándar, acorde a la media del municipio)\n");
         }
-        else{
-            printf("\nEl algoritmo ha decidido que el nuevo piso es muy caro\n");
+        else {
+            printf("\nEl algoritmo clasifica la vivienda en: GAMA ALTA / PREMIUM\n");
+            printf("(Piso de alto confort, con extras y características del tramo superior del mercado)\n");
         }
         printf("\nQuiere comparar una nueva vivienda?(S/N)");
         scanf(" %c",&opcion);
