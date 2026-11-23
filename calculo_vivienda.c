@@ -198,10 +198,28 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
         }
     }
 
-    c_final = round((v_ganga + 2 * v_justo + 3 * v_caro)/k) - 1;
-    error = (v_ganga + 2 * v_justo + 3 * v_caro)/k - c_final - 1;
+    int votos[3] = {v_ganga, v_justo, v_caro};
 
-    return c_final,error;
+    int max_votos = votos[0];
+    int pos_min = -1;
+    
+    for (int i = 1; i < 3; i++){
+        if (votos[i] > max_votos){
+            max_votos = votos[i];
+        }
+    }
+
+    for (int i = 0; i < k; i++){
+        int clase = cercanos[i].clase;
+        if (votos[clase] == max_votos){
+            if (pos_min == -1 || cercanos[i].distancia < cercanos[pos_min].distancia){
+                pos_min = i;
+            }
+        }
+    }
+    c_final = cercanos[pos_min].clase;
+
+    return c_final;
 }
 
 int main(){
@@ -272,7 +290,7 @@ int main(){
         scanf(" %d", &k);
         crear_nueva_vivienda(edificio,total_viviendas);
         normalizar_vivienda_usuario(edificio,total_viviendas,min,max);
-        clase_simulada,error = adivinar_clase(edificio,total_viviendas, k, total_viviendas);
+        clase_simulada = adivinar_clase(edificio,total_viviendas, k, total_viviendas);
 
         if (clase_simulada == 0){
             printf("\nEl algoritmo ha decidido que el nuevo piso es una ganaga\n");
