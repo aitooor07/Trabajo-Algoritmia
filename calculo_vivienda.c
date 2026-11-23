@@ -173,7 +173,7 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
         cercanos[actual].clase = edificio[actual].clase;
     }
 
-    pos = encontrarMax(&cercanos,k);
+    pos = encontrarMax(cercanos,k);
 
     for (actual = k; actual < total_de_casas; actual++){
         if (actual==casa_a_probar){
@@ -182,7 +182,7 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
         if (cercanos[pos].distancia > distacia_euclidea(edificio[actual],edificio[total_de_casas])){
             cercanos[pos].distancia = distacia_euclidea(edificio[actual],edificio[total_de_casas]);
             cercanos[pos].clase = edificio[actual].clase;
-            pos = encontrarMax(&cercanos,k);
+            pos = encontrarMax(cercanos,k);
         }
     }
 
