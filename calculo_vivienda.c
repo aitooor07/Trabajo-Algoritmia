@@ -163,10 +163,7 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
     float min;
     float error;
     vecino cercanos[k];
-    int v_ganga = 0;
-    int v_justo = 0;
-    int v_caro = 0;
-    int c_final = -1;
+    int votos[3];
 
     for (actual = 0; actual < k; actual++){
         cercanos[actual].distancia = distacia_euclidea(edificio[actual],edificio[total_de_casas]);
@@ -186,19 +183,10 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
         }
     }
 
-    for (actual = 0; actual < k; actual++){
-        if (cercanos[actual].clase == 0){
-            v_ganga++;
-        }
-        else if (cercanos[actual].clase == 1){
-            v_justo++;
-        }
-        else if (cercanos[actual].clase == 2){
-            v_caro++;
-        }
-    }
 
-    int votos[3] = {v_ganga, v_justo, v_caro};
+    for (actual = 0; actual < k; actual++){
+        votos[cercanos[actual].clase];
+    }
 
     int max_votos = votos[0];
     int pos_min = -1;
