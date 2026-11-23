@@ -296,7 +296,7 @@ int main(){
         }
         else {
             printf("\nEl algoritmo clasifica la vivienda en: GAMA ALTA / PREMIUM\n");
-            printf("(Piso de alto confort, con extras y características del tramo superior del mercado)\n");
+            printf("(Piso de alto confort, con extras y características superiores a las de su municipio)\n");
         }
         printf("\nQuiere comparar una nueva vivienda?(S/N)");
         scanf(" %c",&opcion);
