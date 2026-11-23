@@ -159,25 +159,30 @@ int encontrarMax(vecino *cercanos, int k){
 // Compara la vivienda del usuario con todas las demas viviendas segun su distancia euclidea (asignando la clase a la nueva vivienda)
 int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_probar){
     int pos;
-    int actual;
-    float min;
-    float error;
+    int actual = 0;
+    int vecinos_guardados = 0;
+    float distancia;
     vecino cercanos[k];
-    int votos[3];
+    int votos[3] = {0,0,0};
 
-    for (actual = 0; actual < k; actual++){
-        cercanos[actual].distancia = distacia_euclidea(edificio[actual],edificio[total_de_casas]);
-        cercanos[actual].clase = edificio[actual].clase;
+    while (actual < total_de_casas && vecinos_guardados < k) {
+        if (actual != casa_a_probar) {
+            cercanos[vecinos_guardados].distancia = distacia_euclidea(edificio[actual], edificio[casa_a_probar]);
+            cercanos[vecinos_guardados].clase = edificio[actual].clase;
+            vecinos_guardados++; 
+        }
+        actual++;
     }
 
     pos = encontrarMax(cercanos,k);
 
-    for (actual = k; actual < total_de_casas; actual++){
+    for (; actual < total_de_casas; actual++){
         if (actual==casa_a_probar){
             continue;
         }
-        if (cercanos[pos].distancia > distacia_euclidea(edificio[actual],edificio[total_de_casas])){
-            cercanos[pos].distancia = distacia_euclidea(edificio[actual],edificio[total_de_casas]);
+        distancia = distacia_euclidea(edificio[actual],edificio[casa_a_probar]); 
+        if (cercanos[pos].distancia > distancia){
+            cercanos[pos].distancia = distancia;
             cercanos[pos].clase = edificio[actual].clase;
             pos = encontrarMax(cercanos,k);
         }
@@ -185,7 +190,7 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
 
 
     for (actual = 0; actual < k; actual++){
-        votos[cercanos[actual].clase];
+        votos[cercanos[actual].clase]++;
     }
 
     int max_votos = votos[0];
@@ -205,7 +210,7 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
             }
         }
     }
-    c_final = cercanos[pos_min].clase;
+    int c_final = cercanos[pos_min].clase;
 
     return c_final;
 }
@@ -216,9 +221,7 @@ int main(){
     int total_viviendas = 0;
     int j = 0;
     int clase_simulada;
-    int k;
-    float error;
-    
+    int k;    
     vivienda *edificio = malloc(sizeof(vivienda));
     FILE *dataset = fopen("Casas_barcelona_modificado.csv", "r");
 
