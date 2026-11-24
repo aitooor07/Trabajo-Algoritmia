@@ -274,33 +274,51 @@ int main(){
     }
     fclose(dataset);
     
-    float min[3];
-    float max[3];
-    normalizar_dataset(edificio,total_viviendas,min,max);
+    int opcion_menu;
+    do{
+        printf("\n===== MENU PRINCIPAL =====\n");
+        printf("1. Evaluar K-NN\n");
+        printf("2. Clasificar una vivienda nueva\n");
+        printf("0. Salir\n");
+        printf("Selecciona una opcion: ");
 
-    opcion = 'S';
-    while ((opcion == 's') || (opcion == 'S')){
-        printf("Introduce el valor de la muestra (el valor de K): ");
-        scanf(" %d", &k);
-        crear_nueva_vivienda(edificio,total_viviendas);
-        normalizar_vivienda_usuario(edificio,total_viviendas,min,max);
-        clase_simulada = adivinar_clase(edificio,total_viviendas, k, total_viviendas);
+        scanf("%d", &opcion_menu);
 
-        if (clase_simulada == 0){
-            printf("\nEl algoritmo clasifica la vivienda en: GAMA ECONÓMICA / BÁSICA\n");
-            printf("(Piso funcional, con características asociadas a precios accesibles en el municipio)\n");
+        if(opcion_menu == 1){
+            //la parte de entrenamiento y prueba
         }
-        else if (clase_simulada == 1){
-            printf("\nEl algoritmo clasifica la vivienda en: GAMA MEDIA\n");
-            printf("(Piso con prestaciones estándar, acorde a la media del municipio)\n");
+        else if(opcion_menu == 2){
+            float min[3];
+            float max[3];
+            normalizar_dataset(edificio,total_viviendas,min,max);
+
+            opcion = 'S';
+            while ((opcion == 's') || (opcion == 'S')){
+                printf("Introduce el valor de la muestra (el valor de K): ");
+                scanf(" %d", &k);
+                crear_nueva_vivienda(edificio,total_viviendas);
+                normalizar_vivienda_usuario(edificio,total_viviendas,min,max);
+                clase_simulada = adivinar_clase(edificio,total_viviendas, k, total_viviendas);
+
+                if (clase_simulada == 0){
+                    printf("\nEl algoritmo clasifica la vivienda en: GAMA ECONÓMICA / BÁSICA\n");
+                    printf("(Piso funcional, con características asociadas a precios accesibles en el municipio)\n");
+                }
+                else if (clase_simulada == 1){
+                    printf("\nEl algoritmo clasifica la vivienda en: GAMA MEDIA\n");
+                    printf("(Piso con prestaciones estándar, acorde a la media del municipio)\n");
+                }
+                else {
+                    printf("\nEl algoritmo clasifica la vivienda en: GAMA ALTA / PREMIUM\n");
+                    printf("(Piso de alto confort, con extras y características superiores a las de su municipio)\n");
+                }
+                printf("\nQuiere comparar una nueva vivienda?(S/N)");
+                scanf(" %c",&opcion);
+            }
+            free(edificio);
+            return 0;
         }
-        else {
-            printf("\nEl algoritmo clasifica la vivienda en: GAMA ALTA / PREMIUM\n");
-            printf("(Piso de alto confort, con extras y características superiores a las de su municipio)\n");
-        }
-        printf("\nQuiere comparar una nueva vivienda?(S/N)");
-        scanf(" %c",&opcion);
-    }
-    free(edificio);
-    return 0;
+
+    }while(opcion_menu != 0);
 }
+
