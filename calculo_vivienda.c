@@ -218,6 +218,18 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
     return c_final;
 }
 
+void mezclar_viviendas(vivienda *edificio, int total_viviendas){
+    srand(42);// Semilla fija 
+    for (int i = total_viviendas - 1; i > 0; i--){
+        int j = rand() % (i + 1); //rand() crea un numero aleatorio
+                                    //(i+1) son las posiciones posibles para el intercambio
+                                    //% devuelve el resto
+        vivienda aux = edificio[i];
+        edificio[i] = edificio[j];
+        edificio[j] = aux;
+    }
+}
+
 int main(){
     char vacio;
     char opcion;
