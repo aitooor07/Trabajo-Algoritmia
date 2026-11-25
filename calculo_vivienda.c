@@ -327,10 +327,10 @@ int main(){
                 printf("\nQuiere comparar una nueva vivienda?(S/N)");
                 scanf(" %c",&opcion);
             }
-            free(edificio);
-            return 0;
         }
 
     }while(opcion_menu != 0);
+    free(edificio);
+    return 0;
 }
 
