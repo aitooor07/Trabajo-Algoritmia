@@ -2,29 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-
-//La clase vivienda para almacenar todos los datos que tenemos.
-typedef struct {
-    int air_conditioner;
-    int	balcony;
-    float bath_num;
-    int	built_in_wardrobe;
-    int	chimney;
-    int	garden;
-    char loc_city[100];
-    float m2_real;
-    float room_num;
-    int	storage_room;
-    int	swimming_pool;
-    int	terrace;
-    int clase;
-}vivienda;
-
-//para almacenar la distancia y la clase
-typedef struct {
-    float distancia;
-    int clase;
-}vecino;
+#include "calculo_vivienda.h"
 
 //La vivienda pedida por el usuario, el se encarga de meter los dasto por el teclado (menos clase).
 void crear_nueva_vivienda(vivienda*edificio,int total_viviendas){
@@ -228,6 +206,70 @@ void mezclar_viviendas(vivienda *edificio, int total_viviendas){
         edificio[i] = edificio[j];
         edificio[j] = aux;
     }
+}
+
+float evaluar_modelo(vivienda *edificio, int n_train, int total_viv, int k){
+    int n_test = total_viv - n_train;
+    int aciertos = 0;
+    int matriz[3][3] = {0};
+    int clase_act;
+    float porcentaje;
+
+    for (int i = n_train; i < total_viv;i++){
+        clase_act = adivinar_clase(edificio ,n_train ,k , i);
+        matriz[edificio[i].clase][clase_act]++;
+        if (edificio[i].clase == clase_act){
+            aciertos++;
+        }
+    }
+    porcentaje = ((float)aciertos/n_test) * 100;
+
+    printf("La matriz de confusion se muestra acontinuacion:\n\n");
+    for (int i = 0; i < 3;i++){
+        for (int j = 0; j < 3;j++){
+            printf("%d ",matriz[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+    printf("El numerode aciertos es %d ",aciertos);
+    printf("y la exactitud es %.2f %%\n",porcentaje);
+
+    return porcentaje;
+}
+
+
+int algoritmo_wilson(vivienda *edificio, int n_train, int total_viviendas, int k) {
+    int *marcados = malloc(n_train * sizeof(int));
+    for (int i=0; i<n_train; i++) {
+        marcados[i] = 0;
+    }
+    int eliminados = 0;
+    int n_test = total_viviendas - n_train;
+
+    for (int i=0; i<n_train; i++) {
+        if (edificio[i].clase != adivinar_clase(edificio,n_train, k, i)) {
+            marcados[i] = 1;
+            eliminados++;
+        }
+    }
+    int n_train_new = n_train - eliminados;
+    int j=0;
+    for (int i=0; i<n_train; i++) {
+        if (marcados[i] == 0) {
+            edificio[j] = edificio[i];
+            j++;
+        }
+    }
+    for (int i=0; i<n_test; i++) {
+        edificio[n_train_new + i] = edificio[n_train + i];
+    }
+    printf("\n=====Aplicado Wilson Correctamente=====\n");
+    printf("Viviendas eliminadas: %d\n", eliminados);
+    printf("Tamaño del dataset de entrenamiento de %d a %d viviendas\n", n_train, n_train_new);
+    free(marcados);
+    return n_train_new;
 }
 
 int main(){
