@@ -166,7 +166,6 @@ int adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_prob
         }
     }
 
-
     for (actual = 0; actual < k; actual++){
         if (cercanos[actual].clase < 0 || cercanos[actual].clase > 2) {
             return -1;
@@ -238,7 +237,6 @@ float evaluar_modelo(vivienda *edificio, int n_train, int total_viv, int k){
 
     return porcentaje;
 }
-
 
 int algoritmo_wilson(vivienda *edificio, int n_train, int total_viviendas, int k) {
     int *marcados = malloc(n_train * sizeof(int));
@@ -339,7 +337,46 @@ int main(){
         scanf("%d", &opcion_menu);
 
         if(opcion_menu == 1){
-            //la parte de entrenamiento y prueba
+            mezclar_viviendas(edificio, total_viviendas);
+
+            int total_entrenamiento = total_viviendas*80/100;
+            int total_prueba = total_viviendas - total_entrenamiento;
+            
+            printf("====EVALUACION====\n");
+            printf("Total vivienda: %d\n", total_viviendas);
+            printf("Entrenamiento: %d\n", total_entrenamiento);
+            printf("Prueba: %d\n", total_prueba);
+
+            float min[3];
+            float max[3];
+            normalizar_dataset(edificio,total_entrenamiento,min,max);
+            
+            for (int i = total_entrenamiento; i < total_viviendas; i++) {
+                normalizar_vivienda_usuario(edificio, i, min, max);
+            }
+            
+            //evaluar con K = 1
+            int k1 = 1;
+            float aciertos1 = evaluar_modelo(edificio, total_entrenamiento, total_viviendas, k1);
+
+            //evaluar con K = 3
+            int k2 = 3;
+            float aciertos2 = evaluar_modelo(edificio, total_entrenamiento, total_viviendas, k2);
+
+            //evaluar con WILSON
+            int k3 = 3;
+            int evaluacion_limpias = algoritmo_wilson(edificio, total_entrenamiento, total_viviendas, k3);
+
+            //llamar con viviendas_limpias
+            int k4 = 3;
+            float aciertos4 = evaluar_modelo(edificio, evaluacion_limpias, evaluacion_limpias + total_prueba, k4);
+
+            printf("\n==== RESULTADOS SIN WILSON ====\n");
+            printf("K-NN con K = 1: %.3f%%\n", aciertos1);
+            printf("K-NN con K = 3: %.3f%%\n", aciertos2);
+            printf("\n==== RESULTADOS CON WILSON ====\n");
+            printf("K-NN con K = 3: %.3f%%\n", aciertos4);
+
         }
         else if(opcion_menu == 2){
             float min[3];
@@ -375,4 +412,3 @@ int main(){
     free(edificio);
     return 0;
 }
-
