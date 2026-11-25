@@ -317,25 +317,25 @@ int main(){
             
             //evaluar con K = 1
             int k1 = 1;
-            int aciertos1 = evaluar_modelo(edificio, total_entrenamiento, k1);
+            float aciertos1 = evaluar_modelo(edificio, total_entrenamiento, k1);
 
             //evaluar con K = 3
             int k2 = 3;
-            int aciertos2 = evaluar_modelo(edificio, total_entrenamiento, k2);
+            float aciertos2 = evaluar_modelo(edificio, total_entrenamiento, k2);
 
             //evaluar con WILSON
             int k3 = 3;
-            int evaluacion_limpias = algoritmo_wilson(edificio, total_entrenamiento, total_viviendas, k3);
+            float evaluacion_limpias = algoritmo_wilson(edificio, total_entrenamiento, total_viviendas, k3);
 
             //llamar con viviendas_limpias
             int k4 = 3;
-            int aciertos4 = evaluar_modelo(edificio, evaluacion_limpias, k4);
+            float aciertos4 = evaluar_modelo(edificio, evaluacion_limpias, k4);
 
             printf("\n==== RESULTADOS SIN WILSON ====\n");
-            printf("K-NN con K = 1: %d\n", aciertos1);
-            printf("K-NN con K = 3: %d\n", aciertos2);
+            printf("K-NN con K = 1: %.3f%%\n", aciertos1);
+            printf("K-NN con K = 3: %.3f%%\n", aciertos2);
             printf("\n==== RESULTADOS CON WILSON ====\n");
-            printf("K-NN con K = 3: %d\n", aciertos4);
+            printf("K-NN con K = 3: %.3f%%\n", aciertos4);
 
     
 
