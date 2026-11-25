@@ -325,7 +325,7 @@ int main(){
 
             //evaluar con WILSON
             int k3 = 3;
-            float evaluacion_limpias = algoritmo_wilson(edificio, total_entrenamiento, total_viviendas, k3);
+            int evaluacion_limpias = algoritmo_wilson(edificio, total_entrenamiento, total_viviendas, k3);
 
             //llamar con viviendas_limpias
             int k4 = 3;
