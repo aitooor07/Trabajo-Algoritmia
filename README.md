@@ -23,4 +23,19 @@ Hemos eliminado las variables que estaban vacías o tenían demasiados registros
 - **Numericas (normalizar):** `m2_real`, `room_num` y `bath_num`
 - **Booleanas (o hay o no hay (1,0)):** `air_conditioner`, `balcony`, `garden`, `storage_room`, `swimming pool`, `terrace`, `chimeney` y `built_in_wardroble`.
 - **Localización:** `loc_city`
+
+## 3. Compilacion y ejecucion
+Copia y pega esto en tu terminal (abre la terminal en donde quieres que se te descargue el programa; por ejemplo, si lo abres en el escritorio se te descargaran los .c, .h y dataset en el escritorio):
+```bash
+git clone https://github.com/aitooor07/Trabajo-Algoritmia.git
+```
+una vez que se te haya descargado, haces:
+```bash
+cd Trabajo-Algoritmia
+```
+y ya ejecutas este comando para compilar y ejecutar el programa:
+```bash
+gcc -Wall -Wextra main.c calculo_vivienda.c knn.c -lm -o tasacion
+./tasacion
+```
   
