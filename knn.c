@@ -140,7 +140,7 @@ float evaluar_modelo(vivienda *edificio, int n_train, int inicio, int fin, int k
     porcentaje = ((float)aciertos / n_eval) * 100;
 
     if (mostrar_matriz == 1) {
-        printf("===== Matriz de confusion =====\n\n");
+        printf("===== Matriz de confusion =====\n");
         printf("\tPred 0\tPred 1\tPred 2\n");
         printf("-------------------------------\n");
         for (int i = 0; i < 3; i++){
@@ -254,7 +254,7 @@ int algoritmo_wilson(vivienda *edificio, int n_train, int total_viviendas, int k
         printf("Clase %d: %d -> %d (eliminadas: %d, %.2f%%)\n",
                c, total_clase[c], total_clase[c] - elim_clase[c], elim_clase[c], pct);
     }
-
+    printf("\n");
     free(marcados);
     return n_train_new;
 }
@@ -274,44 +274,6 @@ int elegir_mejor_k(vivienda *edificio, int n_train) {
             mejor_k = k;
         }
     }
-    printf("Mejor K elegida: %d (%.2f%%)\n", mejor_k, mejor_exactitud);
+    printf("Mejor K elegida: %d (%.2f%%)\n\n", mejor_k, mejor_exactitud);
     return mejor_k;
-}
-
-void tabla_evolucion(vivienda *edificio, int total_viviendas) {
-    mezclar_viviendas(edificio, total_viviendas);
-
-    int total_entrenamiento = total_viviendas * 80 / 100;
-    float min[3], max[3];
-
-    normalizar_dataset(edificio, total_entrenamiento, min, max);
-    for (int i = total_entrenamiento; i < total_viviendas; i++) {
-        normalizar_vivienda_usuario(edificio, i, min, max);
-    }
-
-    int porcentajes[5] = {20, 40, 60, 80, 100};
-    int valores_k[8] = {1, 3, 5, 7, 9, 11, 13, 15};
-
-    printf("\n==== TABLA DE EVOLUCION (EXACTITUD %% Y TIEMPO) ====\n");
-    printf("Train\tN_train\t");
-    for (int j = 0; j < 8; j++) {
-        printf("K=%d\t", valores_k[j]);
-    }
-    printf("Tiempo(s)\n");
-    printf("-----------------------------------------------------------------------------------------\n");
-
-    for (int p = 0; p < 5; p++) {
-        int n_subtrain = total_entrenamiento * porcentajes[p] / 100;
-        printf("%d%%\t%d\t", porcentajes[p], n_subtrain);
-
-        clock_t inicio_tiempo = clock();
-        for (int j = 0; j < 8; j++) {
-            float acc = evaluar_modelo(edificio, n_subtrain, total_entrenamiento, total_viviendas, valores_k[j], 0);
-            printf("%.2f\t", acc);
-        }
-        clock_t final_tiempo = clock();
-
-        float tiempo = (float)(final_tiempo - inicio_tiempo) / CLOCKS_PER_SEC;
-        printf("%.3f\n", tiempo);
-    }
 }

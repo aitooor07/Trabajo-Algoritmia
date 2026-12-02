@@ -21,6 +21,4 @@ int algoritmo_wilson(vivienda *edificio, int n_train, int total_viviendas, int k
 
 int elegir_mejor_k(vivienda *edificio, int n_train);
 
-void tabla_evolucion(vivienda *edificio, int total_viviendas);
-
 #endif
