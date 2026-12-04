@@ -92,6 +92,9 @@ int main(){
             printf("\n\n\n\n--- PRUEBA SIN NORMALIZAR (K = 1) ---\n");
             float aciertos_sin_norm_k1 = evaluar_modelo(copia.datos, total_entrenamiento, total_entrenamiento, copia.total_viviendas, 1, 1);
 
+            printf("\n\n\n\n--- PRUEBA SIN NORMALIZAR (K = 3) ---\n");
+            float aciertos_sin_norm_k3 = evaluar_modelo(copia.datos, total_entrenamiento, total_entrenamiento, copia.total_viviendas, 3, 1);
+
             printf("\n\n\n\n--- PRUEBA SIN NORMALIZAR (K = Mejor K) ---");
             int k_sin_norm = elegir_mejor_k(copia.datos, total_entrenamiento);
             float aciertos_sin_norm = evaluar_modelo(copia.datos, total_entrenamiento, total_entrenamiento, copia.total_viviendas, k_sin_norm, 1);
@@ -108,10 +111,15 @@ int main(){
             printf("\n\n\n\n--- PRUEBA NORMALIZADO SIN WILSON (K = 1) ---\n");
             float aciertos1 = evaluar_modelo(copia.datos, total_entrenamiento, total_entrenamiento, copia.total_viviendas, 1, 1);
 
+            printf("\n\n\n\n--- PRUEBA NORMALIZADO SIN WILSON (K = 3) ---\n");
+            float aciertos3 = evaluar_modelo(copia.datos, total_entrenamiento, total_entrenamiento, copia.total_viviendas, 3, 1);
+
             //evaluar con mejor K
             printf("\n\n\n\n--- PRUEBA NORMALIZADO SIN WILSON (K = Mejor K) ---");
             int mejor_k = elegir_mejor_k(copia.datos, total_entrenamiento);
             float aciertos2 = evaluar_modelo(copia.datos, total_entrenamiento, total_entrenamiento, copia.total_viviendas, mejor_k, 1);
+
+            ListaViviendas copia_K3 = copiar_lista(&copia);
 
             //evaluar con WILSON
             int mejor_k_wilson;
@@ -121,20 +129,31 @@ int main(){
             else {
                 mejor_k_wilson = mejor_k;
             }
+
             printf("\n\n\n\n--- PRUEBA NORMALIZADO CON WILSON (K = %d) ---", mejor_k);
             int evaluacion_limpias = algoritmo_wilson(copia.datos, total_entrenamiento, copia.total_viviendas, mejor_k_wilson);
             copia.total_viviendas = evaluacion_limpias + total_prueba;
 
             float aciertos4 = evaluar_modelo(copia.datos, evaluacion_limpias, evaluacion_limpias, copia.total_viviendas, mejor_k, 1);
 
+            printf("\n\n\n\n--- PRUEBA NORMALIZADO CON WILSON (K = 3) ---");
+            int evaluacion_limpias3 = algoritmo_wilson(copia_K3.datos, total_entrenamiento, copia_K3.total_viviendas, 3);
+            copia_K3.total_viviendas = evaluacion_limpias3 + total_prueba;
+
+            float aciertos5 = evaluar_modelo(copia_K3.datos, evaluacion_limpias3, evaluacion_limpias3, copia_K3.total_viviendas, 3, 1);
+
             printf("\n\n\n\n==== RESULTADOS SIN NORMALIZAR ====\n");
             printf("K-NN con K = 1: %.3f%%\n", aciertos_sin_norm_k1);
+            printf("K-NN con K = 3: %.3f%%\n", aciertos_sin_norm_k3);
             printf("K-NN con K = %d: %.3f%%\n", k_sin_norm, aciertos_sin_norm);
             printf("\n==== RESULTADOS NORMALIZADOS SIN WILSON ====\n");
             printf("K-NN con K = 1: %.3f%%\n", aciertos1);
+            printf("K-NN con K = 3: %.3f%%\n", aciertos3);
             printf("K-NN con K = %d: %.3f%%\n", mejor_k, aciertos2);
             printf("\n==== RESULTADOS NORMALIZADOS CON WILSON ====\n");
+            printf("K-NN con K = 3: %.3f%%\n", aciertos5);
             printf("K-NN con K = %d: %.3f%%\n\n\n\n", mejor_k, aciertos4);
+            liberar_lista(&copia_K3);
         }
 
         else if(opcion_menu == 2){
