@@ -45,7 +45,7 @@ int encontrarMax(vecino *cercanos, int k){
     return pos_max;
 }
 
-// Compara la vivienda del usuario con todas las demas viviendas segun su distancia euclidea (asignando la clase a la nueva vivienda)
+// Compara la vivienda del usuario con todas las demas viviendas segun su distancia euclidea (asignando la clase a la nueva vivienda y dando datos de la vivienda mas parecida, su distancia euclidea e indice)
 vecino adivinar_clase(vivienda *edificio,int total_de_casas, int k, int casa_a_probar){
     int pos;
     int actual = 0;
