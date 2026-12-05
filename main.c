@@ -71,6 +71,10 @@ int main(){
         printf("Selecciona una opcion: ");
 
         scanf("%d", &opcion_menu);
+        while (opcion_menu < 0 || opcion_menu > 3) {
+            printf("Error: opcion no valida. Selecciona entre 0 y 3: ");
+            scanf("%d", &opcion_menu);
+        }
 
         if (opcion_menu >= 1 && opcion_menu <= 3) {
             liberar_lista(&copia);
@@ -161,7 +165,7 @@ int main(){
             float max[3];
             normalizar_dataset(copia.datos, copia.total_viviendas, min, max);
 
-            printf("\n\n\n\nIntroduce el valor de la muestra (el valor de K): ");
+            printf("\nIntroduce el el valor de K: ");
             scanf(" %d", &k);
             while (k < 1 || k > copia.total_viviendas) {
                 printf("Error: K debe estar entre 1 y %d. Intentalo de nuevo: ", copia.total_viviendas);

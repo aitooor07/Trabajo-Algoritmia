@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "calculo_vivienda.h"
 
-// Inicializa una lista dinámica de viviendas con una capacidad inicial dada.
 ListaViviendas crear_lista() {
     ListaViviendas lista;
     lista.datos = NULL;
@@ -10,7 +9,6 @@ ListaViviendas crear_lista() {
     return lista;
 }
 
-// Inserta una vivienda al final de la lista
 void insertar_vivienda(ListaViviendas *lista, vivienda v) {
     lista->datos = realloc(lista->datos, (lista->total_viviendas+1) * sizeof(vivienda));
     if (lista->datos == NULL) {
@@ -22,7 +20,6 @@ void insertar_vivienda(ListaViviendas *lista, vivienda v) {
     lista->total_viviendas++;
 }
 
-// Elimina la vivienda en la posición pos desplazando las siguientes hacia la izquierda.
 void eliminar_vivienda(ListaViviendas *lista, int pos) {
     if (pos < 0 || pos >= lista->total_viviendas) {
         printf("No puedes eliminar una vivienda en una posicion que no existe en la lisat actual\n");
@@ -35,7 +32,7 @@ void eliminar_vivienda(ListaViviendas *lista, int pos) {
     lista->total_viviendas--;
 }
 
-// Recorre la lista completa para mostrar el resumen del dataset (total y reparto por clases).
+
 void recorrer_lista(ListaViviendas *lista) {
     int clases[3] = {0, 0, 0};
     float porcentaje0;
@@ -67,7 +64,6 @@ void recorrer_lista(ListaViviendas *lista) {
     }
 }
 
-// Crea una copia igual que la lista origen
 ListaViviendas copiar_lista(ListaViviendas *origen) {
     ListaViviendas copia = crear_lista();
 
@@ -78,30 +74,58 @@ ListaViviendas copiar_lista(ListaViviendas *origen) {
     return copia;
 }
 
-// Libera la memoria dinámica de la lista y reinicia sus contadores.
 void liberar_lista(ListaViviendas *lista) {
     free(lista->datos);
     lista->datos = NULL;
     lista->total_viviendas = 0;
 }
 
-//La vivienda pedida por el usuario, el se encarga de meter los dasto por el teclado (menos clase).
 vivienda crear_nueva_vivienda(){
     int sig = 0;
     char vacio;
     vivienda nueva;
     printf("¿Tiene aire acondicionado? (1 = si, 0 = no): ");
     scanf("%d",&nueva.air_conditioner);
+    while (nueva.air_conditioner != 0 && nueva.air_conditioner != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.air_conditioner);
+    }
+
     printf("¿Tiene balcon? (1 = Si, 0 = No): ");
     scanf("%d",&nueva.balcony);
+    while (nueva.balcony != 0 && nueva.balcony != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.balcony);
+    }
+
     printf("Introduce el numero de baños: ");
     scanf("%f",&nueva.bath_num);
+    while (nueva.bath_num < 0){
+        printf("Error, introduce un numero mayor o igual que 0: ");
+        scanf("%f",&nueva.bath_num);
+    }
+
     printf("¿Tiene armarios empotrados? (1 = Si, 0 = No): ");
     scanf("%d",&nueva.built_in_wardrobe);
+    while (nueva.built_in_wardrobe != 0 && nueva.built_in_wardrobe != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.built_in_wardrobe);
+    }
+
     printf("¿Tiene chimenea? (1 = Si, 0 = No): ");
     scanf("%d",&nueva.chimney);
+    while (nueva.chimney != 0 && nueva.chimney != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.chimney);
+    }
+
     printf("¿Tiene jardin? (1 = Si, 0 = No): ");
     scanf("%d",&nueva.garden);
+    while (nueva.garden != 0 && nueva.garden != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.garden);
+    }
+
     scanf("%c", &vacio);
     printf("Introduce el municipio donde se encuentra la vivienda: ");
     while ((scanf("%c", &vacio) == 1) && (vacio != '\n') && sig < 99){
@@ -111,20 +135,44 @@ vivienda crear_nueva_vivienda(){
     nueva.loc_city[sig] = '\0';
     printf("Introduce los metros cuadrados de la vivienda: ");
     scanf("%f",&nueva.m2_real);
+    while (nueva.m2_real <= 0){
+        printf("Error, introduce un numero mayor que 0: ");
+        scanf("%f",&nueva.m2_real);
+    }
+
     printf("Introduce el numero de habitaciones: ");
     scanf("%f",&nueva.room_num);
+    while (nueva.room_num < 0){
+        printf("Error, introduce un numero mayor o igual que 0: ");
+        scanf("%f",&nueva.room_num);
+    }
+
     printf("¿Tiene trastero? (1 = Si, 0 = No): ");
     scanf("%d",&nueva.storage_room);
+    while (nueva.storage_room != 0 && nueva.storage_room != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.storage_room);
+    }
+
     printf("¿Tiene piscina? (1 = Si, 0 = No): ");
     scanf("%d",&nueva.swimming_pool);
+    while (nueva.swimming_pool != 0 && nueva.swimming_pool != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.swimming_pool);
+    }
+
     printf("¿Tiene terraza? (1 = Si, 0 = No): ");
     scanf("%d",&nueva.terrace);
+    while (nueva.terrace != 0 && nueva.terrace != 1){
+        printf("Error, introduce 1 (Si) o 0 (No): ");
+        scanf("%d",&nueva.terrace);
+    }
+
     nueva.clase = 0;
 
     return nueva;
 }
 
-// Normalizamos las variables no booleanas y numericas para dar el mismo peso a todo.
 void normalizar_dataset(vivienda *edificio, int total_viviendas, float min[3], float max[3]){
     min[0] = max[0] = edificio[0].bath_num;
     min[1] = max[1] = edificio[0].m2_real;
@@ -165,7 +213,6 @@ void normalizar_dataset(vivienda *edificio, int total_viviendas, float min[3], f
     }
 }
 
-// Normalizamos la vivienda del usuario con los mismo minimo y maximo del dataset.
 void normalizar_vivienda_usuario(vivienda *edificio, int total_viviendas, float min[3], float max[3]){
     if(max[0] - min[0] != 0){
         edificio[total_viviendas].bath_num = (edificio[total_viviendas].bath_num - min[0]) / (max[0] - min[0]);
