@@ -10,7 +10,7 @@ int main(){
     int k;
     ListaViviendas edificio = crear_lista();
     vivienda vivienda;
-    FILE *dataset = fopen("Casas_barcelona_modificado_sinprecios.csv", "r");
+    FILE *dataset = fopen("Casas_barcelona.csv", "r");
 
     if(dataset == NULL){
         printf("error al abrir el dataset");
