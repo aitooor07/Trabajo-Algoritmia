@@ -64,9 +64,9 @@ int main(){
     int opcion_menu;
     do{
         printf("\n===== MENU PRINCIPAL =====\n");
-        printf("1. Evaluar 80-20 (no normalizado, normalizado y normalizado con Wilson)\n");
+        printf("1. Evaluar 80-20 (automatico): No normalizado, normalizado y normalizado con Wilson (k=1, k=3, k=mejor k)\n");
         printf("2. Clasificar una vivienda nueva\n");
-        printf("3. Tabla de evolucion\n");
+        printf("3. Tabla de evolucion (automatico)\n");
         printf("0. Salir\n");
         printf("Selecciona una opcion: ");
 
