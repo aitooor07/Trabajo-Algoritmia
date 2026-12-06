@@ -247,12 +247,11 @@ int algoritmo_wilson(vivienda *edificio, int n_train, int total_viviendas, int k
     printf("Viviendas eliminadas: %d\n", eliminados);
     printf("Tamano del dataset de entrenamiento de %d a %d viviendas\n", n_train, n_train_new);
     for (int c = 0; c < 3; c++) {
-        float pct = 0;
+        float porcentaje = 0;
         if (total_clase[c] > 0) {
-            pct = (float)elim_clase[c] * 100 / total_clase[c];
+            porcentaje = (float)elim_clase[c]*100 /total_clase[c];
         }
-        printf("Clase %d: %d -> %d (eliminadas: %d, %.2f%%)\n",
-               c, total_clase[c], total_clase[c] - elim_clase[c], elim_clase[c], pct);
+        printf("Clase %d: %d -> %d (eliminadas: %d, %.2f%%)\n", c, total_clase[c], total_clase[c] - elim_clase[c], elim_clase[c], porcentaje);
     }
     printf("\n");
     free(marcados);
